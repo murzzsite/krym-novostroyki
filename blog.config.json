@@ -1,0 +1,40 @@
+{
+  "siteName": "Дом недвижимости Екатерины Усачевой",
+  "siteUrl": "https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai",
+  "lang": "ru",
+  "repo": "murzzsite/krym-novostroyki",
+  "ref": "NYU5SN9AV4",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Разбираем покупку новостройки в Крыму и Севастополе",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Дом недвижимости Екатерины Усачевой",
+    "jobTitle": "",
+    "type": "Organization"
+  },
+  "ctaTitle": "Остались вопросы?",
+  "ctaText": "Оставьте контакт: вернёмся с подборкой новостроек Крыма и расчётом платежа.",
+  "ctaButton": "Получить подборку",
+  "ctaUrl": "/#lead",
+  "disclaimer": "Материал носит справочный характер и не является публичной офертой или финансовой консультацией. Условия ипотечных программ и застройщиков меняются, решение по кредиту принимает банк.",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/privacy.html"
+  ],
+  "indexNowKey": "cd5173e14e9ab0ff99641a04a686c820",
+  "previewSecret": "dda91976fb7c7b4a",
+  "theme": {
+    "accent": "var(--sea)",
+    "surface": "var(--mk-surface)",
+    "ink": "var(--ink)",
+    "soft": "var(--ink2)",
+    "line": "var(--line)",
+    "accent-soft": "color-mix(in srgb, var(--mk-accent) 10%, #ffffff)",
+    "bg": "var(--paper)",
+    "text": "var(--ink)"
+  }
+}
