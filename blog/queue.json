@@ -9,16 +9,15 @@
       "description": "Кому доступна ипотека от 8% на новостройку в Крыму, какой нужен взнос, каким выходит платёж и что проверить до выбора квартиры.",
       "reading_time": "3 мин чтения",
       "preview_url": "https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai/blog/preview/68ead74da2c8/ipoteka-8-procentov-novostroyka-krym/"
-    },
-    {
-      "slug": "kvartira-u-morya-dlya-zhizni-otdyha-arendy",
-      "path": "articles/kvartira-u-morya-dlya-zhizni-otdyha-arendy.md",
-      "title": "Как выбрать квартиру в новостройке Крыма: жить, отдыхать или сдавать",
-      "description": "Как выбрать новостройку в Крыму под свою цель: переезд, отдых или сдача в аренду. Критерии, вопросы застройщику и частые ошибки.",
-      "reading_time": "3 мин чтения",
-      "preview_url": "https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai/blog/preview/29592c1aec90/kvartira-u-morya-dlya-zhizni-otdyha-arendy/"
     }
   ],
   "scheduled": [],
-  "published": []
+  "published": [
+    {
+      "slug": "kvartira-u-morya-dlya-zhizni-otdyha-arendy",
+      "title": "Как выбрать квартиру в новостройке Крыма: жить, отдыхать или сдавать",
+      "url": "https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai/blog/kvartira-u-morya-dlya-zhizni-otdyha-arendy/",
+      "date": "2026-12-10"
+    }
+  ]
 }
