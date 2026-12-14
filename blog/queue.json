@@ -1,6 +1,6 @@
 {
   "site": "https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "awaiting": [
     {
       "slug": "ipoteka-8-procentov-novostroyka-krym",
@@ -9,6 +9,22 @@
       "description": "Кому доступна ипотека от 8% на новостройку в Крыму, какой нужен взнос, каким выходит платёж и что проверить до выбора квартиры.",
       "reading_time": "3 мин чтения",
       "preview_url": "https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai/blog/preview/68ead74da2c8/ipoteka-8-procentov-novostroyka-krym/"
+    },
+    {
+      "slug": "kakaya-kvartira-po-karmanu-vznos-i-platezh",
+      "path": "articles/kakaya-kvartira-po-karmanu-vznos-i-platezh.md",
+      "title": "Как понять, какая квартира в Крыму вам по карману",
+      "description": "Как посчитать первоначальный взнос и ежемесячный платёж за новостройку в Крыму и понять, какая стоимость квартиры подходит вашему бюджету.",
+      "reading_time": "4 мин чтения",
+      "preview_url": "https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai/blog/preview/09b5de2afe98/kakaya-kvartira-po-karmanu-vznos-i-platezh/"
+    },
+    {
+      "slug": "kupit-kvartiru-v-krymu-distantsionno",
+      "path": "articles/kupit-kvartiru-v-krymu-distantsionno.md",
+      "title": "Квартира в новостройке Крыма без поездки: порядок действий",
+      "description": "Покупка новостройки в Крыму из другого региона: порядок шагов, документы, проверка застройщика и что можно сделать без поездки.",
+      "reading_time": "4 мин чтения",
+      "preview_url": "https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai/blog/preview/5dab821d735c/kupit-kvartiru-v-krymu-distantsionno/"
     }
   ],
   "scheduled": [],
