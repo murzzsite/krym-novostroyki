@@ -1,6 +1,6 @@
 {
   "site": "https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "awaiting": [
     {
       "slug": "ipoteka-8-procentov-novostroyka-krym",
@@ -19,14 +19,14 @@
       "preview_url": "https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai/blog/preview/09b5de2afe98/kakaya-kvartira-po-karmanu-vznos-i-platezh/"
     }
   ],
-  "scheduled": [
+  "scheduled": [],
+  "published": [
     {
       "slug": "kak-proverit-novostrojku-v-krymu",
       "title": "Как проверить новостройку в Крыму: документы, расчёты и договор",
+      "url": "https://xn--b1aeldfchjjbadmjoq9gzf.xn--p1ai/blog/kak-proverit-novostrojku-v-krymu/",
       "date": "2026-12-17"
-    }
-  ],
-  "published": [
+    },
     {
       "slug": "kupit-kvartiru-v-krymu-distantsionno",
       "title": "Квартира в новостройке Крыма без поездки: порядок действий",
