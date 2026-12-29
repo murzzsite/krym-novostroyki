@@ -79,7 +79,6 @@ window.KR = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').match
       const t = c.term; oT.textContent = t + NB + (t % 10 === 1 && t !== 11 ? 'год' : (t % 10 >= 2 && t % 10 <= 4 && (t < 12 || t > 14)) ? 'года' : 'лет');
       goal = { pay: c.pay, loan: c.loan, int: c.int, all: c.all, a: .2 + .8 * Math.min(1, c.all / MAXV), b: .2 + .8 * Math.min(1, c.loan / MAXV) };
       calcSummary = `Расчёт: квартира ${mln(c.price)}, взнос ${Math.round(c.down * 100)}% (${mln(c.price * c.down)}), срок ${c.term} лет, ставка 8%, платёж около ${money(c.pay)} в месяц`;
-      const cf = $('#calcField'); if (cf) cf.value = calcSummary;
       if (!raf) raf = requestAnimationFrame(tick);
     };
     const tick = () => {
@@ -95,7 +94,7 @@ window.KR = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').match
       lPr.style.top = ((yb + 18) * hh) + 'px'; lPr.style.opacity = (TOP - yb) * hh > 44 ? 1 : 0; lPr.textContent = 'Кредит ' + mln(cur.loan);
       if (moving) raf = requestAnimationFrame(tick);
     };
-    [iP, iD, iT].forEach(i => i.addEventListener('input', render));
+    [iP, iD, iT].forEach(i => i.addEventListener('input', () => { render(); const field = $('#calcField'); if (field) field.value = calcSummary; }));
     addEventListener('resize', () => { if (goal && !raf) raf = requestAnimationFrame(tick); });
     render();
     $('#saveCalc').addEventListener('click', () => { const cf = $('#calcField'); if (cf) cf.value = calcSummary; });
@@ -145,7 +144,7 @@ window.KR = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').match
       const g = mk('g', { class: 'pin', tabindex: 0, role: 'button', 'aria-label': 'Город ' + n }, pinsG);
       mk('circle', { cx: x, cy: y, r: 8 }, g);
       const lb = addLabel(n, x, y, side);
-      const pick = () => { $('.pin').forEach(p => p.classList.toggle('on', p === g)); $('.lbl--c').forEach(l => l.classList.toggle('on', l === lb)); const sel = $('#citySel'); if (sel) sel.value = n; };
+      const pick = () => { $('.pin').forEach(p => p.classList.toggle('on', p === g)); $('.lbl--c').forEach(l => l.classList.toggle('on', l === lb)); const sel = $('#citySel'); if (sel) { sel.value = n; if(sel.closest('details')) sel.closest('details').open = true; } };
       g._lb = lb; lb.addEventListener('click', pick);
       g.addEventListener('click', pick); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
     });
@@ -197,7 +196,7 @@ window.KR = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').match
   });
 
   // phone mask
-  $$('input[type="tel"]').forEach(input => {
+  $$('input[type="tel"], #leadForm input[name=phone]').forEach(input => {
     input.addEventListener('input', e => {
       const raw = e.target.value;
       if (/[a-zA-Zа-яА-Я@_]/.test(raw)) return;
@@ -216,6 +215,22 @@ window.KR = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').match
   });
 
   // ---- lead form ----
+  // Only an internal article's fixed title is attached. Never forward a referrer or search query.
+  function articleLabel(referrer, origin) {
+    if (!referrer) return '';
+    try {
+      const url = new URL(referrer);
+      if (url.origin !== origin) return '';
+      const titles = {
+        '/blog/ipoteka-8-procentov-novostroyka-krym/': 'Ипотека на новостройку в Крыму',
+        '/blog/kak-proverit-novostrojku-v-krymu/': 'Проверка новостройки',
+        '/blog/kupit-kvartiru-v-krymu-distantsionno/': 'Дистанционная покупка',
+        '/blog/kvartira-u-morya-dlya-zhizni-otdyha-arendy/': 'Квартира у моря'
+      };
+      const title = titles[url.pathname.replace(/index[.]html$/, '')];
+      return title ? 'Переход из статьи «' + title + '»' : '';
+    } catch { return ''; }
+  }
   const form = $('#leadForm');
   form && form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -225,13 +240,13 @@ window.KR = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').match
     if (!payload.name || !payload.phone) { msg.textContent = 'Укажите имя и телефон или Telegram.'; return; }
     if (!form.elements.consent || !form.elements.consent.checked) { msg.textContent = 'Отметьте согласие с политикой конфиденциальности.'; return; }
     delete payload.consent;
-    payload.comment = ['Цель: ' + payload.goal, 'Город: ' + payload.city, payload.region ? 'Регион: ' + payload.region : '', payload.budget ? 'Бюджет и взнос: ' + payload.budget : '', payload.wish ? 'Пожелания: ' + payload.wish : '', payload.calc || ''].filter(Boolean).join(' | ');
+    payload.comment = [articleLabel(document.referrer, location.origin), payload.goal ? 'Цель: ' + payload.goal : '', payload.city ? 'Город: ' + payload.city : '', payload.region ? 'Регион: ' + payload.region : '', payload.budget ? 'Бюджет и взнос: ' + payload.budget : '', payload.wish ? 'Пожелания: ' + payload.wish : '', payload.calc || ''].filter(Boolean).join(' | ');
     btn.disabled = true; btn.textContent = 'Отправляем...'; msg.textContent = '';
     try {
       const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       msg.textContent = 'Заявка отправлена. Мы вернёмся с подборкой и расчётом.'; form.reset();
-      const cf = $('#calcField'); if (cf) cf.value = calcSummary;
+      form.querySelector('details')?.removeAttribute('open');
     } catch (err) { console.error(err); msg.textContent = 'Не получилось отправить. Попробуйте ещё раз или напишите во ВКонтакте.'; }
     finally { btn.textContent = orig; btn.disabled = false; }
   });

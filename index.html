@@ -62,7 +62,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..800&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="motion.css">
-<link rel="stylesheet" href="styles.css?v=231124">
+<link rel="stylesheet" href="styles.css?v=291226">
 <link rel="stylesheet" href="blog/blog.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <link rel="alternate" type="application/rss+xml" title="Блог" href="feed.xml">
@@ -249,7 +249,7 @@
 <section class="sec lead" id="lead">
   <div class="lead__side" data-reveal>
     <h2>Расскажите, что ищете</h2>
-    <p class="head__p">Оставьте контакт. Вернёмся с подборкой новостроек и расчётом платежа. Чем точнее цель и бюджет, тем точнее подборка.</p>
+    <p class="head__p">Оставьте контакт. Вернёмся с подборкой новостроек и расчётом платежа. Для начала достаточно имени и телефона или ника в Telegram. Город и бюджет можно уточнить в переписке.</p>
     <div class="expert">
       <img src="assets/yulia-round.jpg" width="720" height="720" alt="Юлия, эксперт Дома недвижимости Екатерины Усачевой" loading="lazy">
       <div class="expert__t">
@@ -263,16 +263,19 @@
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
     <input type="hidden" name="calc" id="calcField">
     <label>Имя<input name="name" autocomplete="name" required></label>
-    <label>Телефон или Telegram<input name="phone" type="tel" autocomplete="tel" placeholder="+7 или @ник" required></label>
+    <label>Телефон или Telegram<input name="phone" type="text" autocomplete="tel" autocapitalize="none" spellcheck="false" placeholder="+7 или @ник" required></label>
+      <details class="preferences">
+        <summary>Уточнить город, бюджет и пожелания <span>(по желанию)</span></summary>
     <div class="form__2">
-      <label>Цель покупки<select name="goal"><option>Для жизни</option><option>Для отдыха</option><option>Для сдачи в аренду</option><option>Для инвестиций</option><option>Пока присматриваюсь</option></select></label>
-      <label>Город<select name="city" id="citySel"><option>Севастополь</option><option>Симферополь</option><option>Евпатория</option><option>Другой город Крыма</option><option>Пока не знаю</option></select></label>
+      <label>Цель покупки<select name="goal"><option value="">Пока не выбрана</option><option>Для жизни</option><option>Для отдыха</option><option>Для сдачи в аренду</option><option>Для инвестиций</option><option>Пока присматриваюсь</option></select></label>
+      <label>Город<select name="city" id="citySel"><option value="">Выбираю город</option><option>Севастополь</option><option>Симферополь</option><option>Евпатория</option><option>Другой город Крыма</option><option>Пока не знаю</option></select></label>
     </div>
     <div class="form__2">
       <label>Ваш регион<input name="region" autocomplete="address-level1" placeholder="Свердловская обл."></label>
       <label>Бюджет и взнос<input name="budget" placeholder="до 8 млн, взнос 1,5"></label>
     </div>
     <label>Пожелания<textarea name="wish" rows="3" placeholder="Этаж, вид, срок сдачи, сколько комнат"></textarea></label>
+      </details>
     <label class="agree"><input type="checkbox" name="consent" value="yes" required><span>Согласен(на) на обработку персональных данных по <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a></span></label>
     <button class="btn btn--block" type="submit">Получить подборку</button>
     <p class="form__ok" id="formMsg" role="status"></p>
@@ -320,7 +323,7 @@
 </footer>
 
 <script src="motion.js" defer></script>
-<script src="script.js"></script>
+<script src="script.js?v=291226"></script>
 <script type="module" src="scene3d.js"></script>
 
 
