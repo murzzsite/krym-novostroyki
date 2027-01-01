@@ -256,8 +256,25 @@ window.KR = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').match
     } catch { return ''; }
   }
   const form = $('#leadForm');
+  let sendingLead = false;
+  async function submitLead(options) {
+    const request = new AbortController();
+    const deadline = setTimeout(() => request.abort(), 15000);
+    sendingLead = true;
+    try {
+      const response = await fetch(LEAD_ENDPOINT, { ...options, signal: request.signal });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const receipt = await response.json();
+      if (!receipt || receipt.ok !== true) throw new Error('No delivery confirmation');
+    } finally {
+      clearTimeout(deadline);
+      sendingLead = false;
+    }
+  }
+
   form && form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sendingLead) return;
     {
       const fields = e.currentTarget.elements;
       if (fields._gotcha.value || e.currentTarget.querySelector('button[type="submit"]').disabled) return;
@@ -288,11 +305,10 @@ window.KR = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').match
     payload.comment = [articleLabel(document.referrer, location.origin), payload.goal ? 'Цель: ' + payload.goal : '', payload.city ? 'Город: ' + payload.city : '', payload.region ? 'Регион: ' + payload.region : '', payload.budget ? 'Бюджет и взнос: ' + payload.budget : '', payload.wish ? 'Пожелания: ' + payload.wish : '', payload.calc || ''].filter(Boolean).join(' | ');
     btn.disabled = true; btn.textContent = 'Отправляем...'; msg.textContent = '';
     try {
-      const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+      await submitLead({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
       msg.textContent = 'Заявка отправлена. Мы вернёмся с подборкой и расчётом.'; form.reset();
       form.querySelector('details')?.removeAttribute('open');
-    } catch (err) { console.error(err); msg.textContent = 'Не получилось отправить. Попробуйте ещё раз или напишите во ВКонтакте.'; }
+    } catch (err) { console.error(err); msg.textContent = 'Не удалось подтвердить отправку. Данные остались в форме. Попробуйте ещё раз или напишите во ВКонтакте.'; }
     finally { btn.textContent = orig; btn.disabled = false; }
   });
 })();
